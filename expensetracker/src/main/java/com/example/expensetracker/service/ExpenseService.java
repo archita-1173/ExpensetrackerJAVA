@@ -4,9 +4,11 @@ import com.example.expensetracker.dto.expense.ExpenseRequestDTO;
 import com.example.expensetracker.dto.expense.ExpenseResponseDTO;
 import com.example.expensetracker.entity.Category;
 import com.example.expensetracker.entity.Expense;
+import com.example.expensetracker.entity.User;
 import com.example.expensetracker.mapper.ExpenseMapper;
 import com.example.expensetracker.repository.CategoryRepository;
 import com.example.expensetracker.repository.ExpenseRepository;
+import com.example.expensetracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,34 +18,39 @@ public class ExpenseService {
 
     private final ExpenseRepository expenseRepository;
     private final CategoryRepository categoryRepository;
+    private final UserRepository userRepository;
 
     public ExpenseService(
             ExpenseRepository expenseRepository,
-            CategoryRepository categoryRepository) {
+            CategoryRepository categoryRepository,
+            UserRepository userRepository) {
 
         this.expenseRepository = expenseRepository;
         this.categoryRepository = categoryRepository;
+        this.userRepository = userRepository;
     }
 
     // Create Expense
     public ExpenseResponseDTO saveExpense(ExpenseRequestDTO requestDTO) {
 
-        // Convert DTO to Entity
         Expense expense = ExpenseMapper.toEntity(requestDTO);
 
-        // Find Category using categoryId
         Category category = categoryRepository
                 .findById(requestDTO.getCategoryId())
                 .orElseThrow(
                         () -> new RuntimeException("Category not found"));
 
-        // Associate Expense with Category
+        User user = userRepository
+                .findById(requestDTO.getUserId())
+                .orElseThrow(
+                        () -> new RuntimeException("User not found"));
+
         expense.setCategory(category);
 
-        // Save Expense
+        expense.setUser(user);
+
         Expense savedExpense = expenseRepository.save(expense);
 
-        // Convert Entity to Response DTO
         return ExpenseMapper.toResponseDTO(savedExpense);
     }
 

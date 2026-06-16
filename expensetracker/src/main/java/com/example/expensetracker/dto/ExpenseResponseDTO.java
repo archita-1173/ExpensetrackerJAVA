@@ -9,6 +9,24 @@ public class ExpenseResponseDTO {
     private String description;
     private LocalDate date;
     private String categoryName;
+    private String userName;
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public ExpenseResponseDTO(Double amount, String categoryName, LocalDate date, String description, Integer id, String userName) {
+        this.amount = amount;
+        this.categoryName = categoryName;
+        this.date = date;
+        this.description = description;
+        this.id = id;
+        this.userName = userName;
+    }
 
     public ExpenseResponseDTO() {
     }

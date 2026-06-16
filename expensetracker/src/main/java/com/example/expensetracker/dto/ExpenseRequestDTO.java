@@ -18,6 +18,23 @@ public class ExpenseRequestDTO {
     private LocalDate date;
 
     private Integer categoryId;
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    public ExpenseRequestDTO(Double amount, LocalDate date, Integer userId, String description, Integer categoryId) {
+        this.amount = amount;
+        this.date = date;
+        this.userId = userId;
+        this.description = description;
+        this.categoryId = categoryId;
+    }
 
     public ExpenseRequestDTO() {
     }

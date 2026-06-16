@@ -18,6 +18,9 @@ public class User {
 
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
     @OneToMany(mappedBy = "user")
     private List<Expense> expenses = new ArrayList<>();
 
@@ -28,12 +31,14 @@ public class User {
                 String name,
                 String email,
                 String password,
+                Role role,
                 List<Expense> expenses) {
 
         this.id = id;
         this.name = name;
         this.email = email;
         this.password = password;
+        this.role = role;
         this.expenses = expenses;
     }
 
@@ -67,6 +72,14 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
     }
 
     public List<Expense> getExpenses() {

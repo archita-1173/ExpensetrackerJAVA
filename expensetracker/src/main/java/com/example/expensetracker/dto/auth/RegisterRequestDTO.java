@@ -1,15 +1,9 @@
-package com.example.expensetracker.dto;
+package com.example.expensetracker.dto.auth;
 
-public class UserResponseDTO {
+public class RegisterRequestDTO {
     private String name;
     private String email;
     private String password;
-
-    public UserResponseDTO(String email, String name, String password) {
-        this.email = email;
-        this.name = name;
-        this.password = password;
-    }
 
     public String getEmail() {
         return email;
@@ -32,6 +26,12 @@ public class UserResponseDTO {
     }
 
     public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public RegisterRequestDTO(String email, String name, String password) {
+        this.email = email;
+        this.name = name;
         this.password = password;
     }
 }
